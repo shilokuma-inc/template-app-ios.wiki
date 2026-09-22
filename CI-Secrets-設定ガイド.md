@@ -131,6 +131,7 @@ error: Choose a certificate to revoke. Your account has reached the maximum numb
 | `does not support provisioning profiles` | `PROVISIONING_PROFILE_SPECIFIER` をコマンドライン引数で渡し、SPM のパッケージターゲットにも波及している | xcconfig に切り出し、`PROVISIONING_PROFILE_SPECIFIER_$(PRODUCT_NAME)` でアプリターゲットだけに当てる |
 | Secret が空のまま進む | Organization Secret の対象リポジトリに追加されていない | Organization 設定で対象リポジトリを追加する |
 | PR の CI は緑なのに配信が落ちる | PR の Archive チェックは `CODE_SIGNING_ALLOWED=NO` で署名処理を通らない | 署名に関わる変更はマージ後の `Upload/develop` まで結果を確認する |
+| `The bundle version must be higher than the previously uploaded version` | 手動署名に切り替えると `ExportOptions` 経由のビルド番号自動採番が効かなくなる | ワークフローで `CURRENT_PROJECT_VERSION` を毎回一意な値に上書きする（例: `date -u +%Y%m%d.%H%M%S`） |
 
 ## 参考実装
 
